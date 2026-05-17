@@ -1,0 +1,45 @@
+# Secrets — NEVER commit
+.env
+backend/.env
+frontend/.env
+
+# Dependencies
+node_modules/
+backend/vendor/
+frontend/node_modules/
+
+# Build artifacts
+frontend/dist/
+backend/public/storage
+backend/public/hot
+
+# Local DB & uploads
+backend/database/database.sqlite
+backend/database/database.sqlite-journal
+backend/storage/app/public/avatars/*
+backend/storage/app/public/notes/*
+!backend/storage/app/public/.gitkeep
+
+# Laravel runtime
+backend/storage/logs/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/framework/testing/*
+backend/bootstrap/cache/*.php
+!backend/storage/**/.gitignore
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# PDFs / large files in root
+*.pdf
+
+# Misc
+npm-debug.log
+yarn-error.log
+*.log

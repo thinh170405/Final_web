@@ -1,0 +1,103 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: noteapp
+      MYSQL_USER: noteapp
+      MYSQL_PASSWORD: noteapp
+    volumes:
+      - dbdata:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_NAME: NoteApp
+      APP_ENV: production
+      APP_KEY: base64:+zmkFOKiVtMi2prQOjr9zPHECleKnMab1PIpaPmeOIU=
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8000
+      FRONTEND_URL: http://localhost:5173
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: noteapp
+      DB_USERNAME: noteapp
+      DB_PASSWORD: noteapp
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      BROADCAST_CONNECTION: reverb
+      REVERB_APP_ID: noteapp
+      REVERB_APP_KEY: noteappkey
+      REVERB_APP_SECRET: noteappsecret
+      REVERB_HOST: reverb
+      REVERB_PORT: 8080
+      REVERB_SCHEME: http
+      MAIL_MAILER: smtp
+      MAIL_HOST: smtp.gmail.com
+      MAIL_PORT: 587
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      MAIL_ENCRYPTION: tls
+      MAIL_FROM_ADDRESS: ${MAIL_USERNAME}
+      MAIL_FROM_NAME: NoteApp
+    ports:
+      - "8000:8000"
+    volumes:
+      - storage:/var/www/html/storage
+    command: >
+      sh -c "php artisan migrate --force && php artisan storage:link && php artisan serve --host=0.0.0.0 --port=8000"
+
+  reverb:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+    environment:
+      APP_KEY: base64:+zmkFOKiVtMi2prQOjr9zPHECleKnMab1PIpaPmeOIU=
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_DATABASE: noteapp
+      DB_USERNAME: noteapp
+      DB_PASSWORD: noteapp
+      REVERB_APP_ID: noteapp
+      REVERB_APP_KEY: noteappkey
+      REVERB_APP_SECRET: noteappsecret
+      REVERB_HOST: 0.0.0.0
+      REVERB_PORT: 8080
+    ports:
+      - "8080:8080"
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000/api
+        VITE_APP_URL: http://localhost:8000
+        VITE_REVERB_KEY: noteappkey
+        VITE_REVERB_HOST: localhost
+        VITE_REVERB_PORT: "8080"
+        VITE_REVERB_SCHEME: http
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  dbdata:
+  storage:
