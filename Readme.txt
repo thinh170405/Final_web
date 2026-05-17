@@ -48,12 +48,22 @@ Yêu cầu: PHP >= 8.2 + Composer 2, Node >= 20.
 
 3) Mở http://localhost:5173 trong trình duyệt.
 
-IV. TÀI KHOẢN DEMO
-------------------
-Có thể đăng ký tài khoản mới trực tiếp từ giao diện.
-Tài khoản test có sẵn (chạy lần đầu sẽ chưa có — hãy đăng ký):
-   Email:    demo@noteapp.local
-   Password: demo1234
+IV. TÀI KHOẢN DEMO (đã seed sẵn)
+--------------------------------
+Sau khi chạy `php artisan migrate:fresh --seed` hoặc `docker compose up --build`,
+2 tài khoản sau đã có sẵn:
+
+   1) demo1@demo.com / demo1234   (Thịnh Đẹp Trai — chủ ghi chú)
+      - 4 ghi chú (1 ghim, 1 có mật khẩu "1234")
+      - 3 nhãn: công việc / cá nhân / ý tưởng
+      - Đã share 2 ghi chú cho demo2
+
+   2) demo2@demo.com / demo1234   (hehe — người nhận chia sẻ)
+      - 1 ghi chú riêng
+      - 2 ghi chú nhận từ demo1 (1 view, 1 edit)
+
+Mở 2 trình duyệt, login 2 tài khoản, mở cùng ghi chú "Ý tưởng app NoteApp"
+để demo realtime collaboration.
 
 V. KIỂM TRA EMAIL (KÍCH HOẠT / OTP)
 -----------------------------------

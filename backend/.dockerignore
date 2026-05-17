@@ -1,0 +1,17 @@
+.env
+.env.local
+.env.*.local
+node_modules
+vendor
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/app/public/avatars/*
+storage/app/public/notes/*
+database/database.sqlite
+.git
+.gitignore
+.idea
+.vscode
+*.log

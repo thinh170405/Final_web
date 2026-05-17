@@ -14,9 +14,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $alice = User::updateOrCreate(
-            ['email' => 'alice@demo.com'],
+            ['email' => 'demo1@demo.com'],
             [
-                'display_name' => 'Alice Demo',
+                'display_name' => 'Thịnh Đẹp Trai',
                 'password' => Hash::make('demo1234'),
                 'activated_at' => now(),
                 'preferences' => ['theme' => 'light', 'font_size' => 'medium', 'note_color' => '#ffffff'],
@@ -24,9 +24,9 @@ class DatabaseSeeder extends Seeder
         );
 
         $bob = User::updateOrCreate(
-            ['email' => 'bob@demo.com'],
+            ['email' => 'demo2@demo.com'],
             [
-                'display_name' => 'Bob Demo',
+                'display_name' => 'hehe',
                 'password' => Hash::make('demo1234'),
                 'activated_at' => now(),
                 'preferences' => ['theme' => 'dark', 'font_size' => 'medium', 'note_color' => '#ffffff'],
@@ -90,7 +90,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->command?->info('Seeded demo data:');
-        $this->command?->info('  alice@demo.com / demo1234  (4 notes, 3 labels, 2 shared to Bob)');
-        $this->command?->info('  bob@demo.com   / demo1234  (1 own note, 2 received)');
+        $this->command?->info('  demo1@demo.com / demo1234  (Thịnh Đẹp Trai — 4 notes, 3 labels, 2 shared to hehe)');
+        $this->command?->info('  demo2@demo.com / demo1234  (hehe — 1 own note, 2 received)');
     }
 }
